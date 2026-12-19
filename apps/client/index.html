@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineAI Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="studio-shell">
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CA</span>
+        <div>
+          <h1 class="brand-name" data-i18n="app.name">CineAI Studio</h1>
+          <p class="brand-sub" data-i18n="app.tagline">Universal AI Movie-Production Studio</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge badge-offline" data-i18n="app.offlineReady">Offline-Ready</span>
+        <span class="badge badge-guest" data-i18n="app.guestBadge">Guest Mode · Local</span>
+        <label class="sr-only" for="locale-select">Language</label>
+        <select id="locale-select" class="select-compact" aria-label="Interface Language">
+          <option value="en">English</option>
+          <option value="bn">বাংলা</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <nav class="sidebar" aria-label="Studio Navigation" id="sidebar-nav"></nav>
+
+      <main class="main-panel" id="main-panel" tabindex="-1">
+        <section id="view-container" aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

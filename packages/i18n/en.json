@@ -1,0 +1,73 @@
+{
+  "app": {
+    "name": "CineAI Studio",
+    "tagline": "Universal AI Movie-Production Studio",
+    "guestBadge": "Guest Mode · Local",
+    "offlineReady": "Offline-Ready",
+    "onlineRequired": "Requires Internet"
+  },
+  "nav": {
+    "projects": "Projects",
+    "director": "AI Director",
+    "story": "Story & Script",
+    "characters": "Characters",
+    "scenes": "Scenes",
+    "providers": "AI Providers",
+    "audio": "Audio Studio",
+    "timeline": "Timeline",
+    "qc": "Quality Control",
+    "export": "Export",
+    "publish": "Publishing",
+    "settings": "Settings"
+  },
+  "projects": {
+    "title": "Project Library",
+    "newProject": "New Project",
+    "empty": "No projects yet. Create your first cinematic production locally—no account required.",
+    "createHeading": "Create Movie Project",
+    "fieldTitle": "Project Title",
+    "fieldDescription": "Story Prompt / Synopsis",
+    "fieldCategory": "Category",
+    "fieldMovieLang": "Movie Language",
+    "fieldAspect": "Aspect Ratio",
+    "fieldResolution": "Target Export Resolution",
+    "fieldDirectorMode": "AI Director Mode",
+    "fieldPersona": "Director Personality",
+    "createBtn": "Create Project",
+    "cancelBtn": "Cancel",
+    "deleteBtn": "Delete",
+    "exportJsonBtn": "Export Project JSON",
+    "importJsonBtn": "Import Project JSON",
+    "activeLabel": "Active Project",
+    "savedLocal": "Saved locally (secrets never included)"
+  },
+  "director": {
+    "modes": {
+      "automatic": "Automatic",
+      "guided": "Guided",
+      "manual": "Professional Manual"
+    },
+    "modeDescriptions": {
+      "automatic": "AI coordinates production steps with minimal interruptions (paid calls still require approval).",
+      "guided": "AI pauses for your approval at key script, storyboard, and generation stages.",
+      "manual": "Full control over prompts, scenes, providers, settings, timeline, and export."
+    },
+    "personas": {
+      "professional": "Professional Film Director",
+      "friendly": "Friendly Creative Assistant",
+      "expert": "Expert Cinematic Director"
+    }
+  },
+  "providers": {
+    "title": "Universal AI Provider Hub",
+    "unconfigured": "Awaiting Configuration",
+    "note": "No provider is marked connected without valid credentials and a live connection check. Paid requests always require explicit approval.",
+    "freeFirst": "Free-first routing enabled"
+  },
+  "settings": {
+    "title": "Settings & Language",
+    "uiLanguage": "Interface Language",
+    "accessibility": "High-Contrast Mode",
+    "storageNotice": "Projects are stored locally on this device by default. Cloud sync requires optional account configuration."
+  }
+}
