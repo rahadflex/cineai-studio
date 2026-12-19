@@ -1,0 +1,44 @@
+name: CineAI Studio CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run JavaScript unit tests
+        run: npm test
+
+      - name: Run SQLite schema tests
+        run: npm run test:db
+
+      - name: Syntax check client entrypoint
+        run: npm run check
+
+      - name: Package static web client artifact
+        run: |
+          mkdir -p dist
+          cp -r apps/client packages dist/
+          zip -r cineai-studio-web.zip dist
+
+      - name: Upload web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cineai-studio-web
+          path: cineai-studio-web.zip

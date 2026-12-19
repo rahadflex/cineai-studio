@@ -1,0 +1,35 @@
+name: Android APK Build (Template)
+
+# Requires Capacitor initialization (`npx @capacitor/cli init` + `add android`)
+# and optional signing secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+# ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD.
+on:
+  workflow_dispatch:
+
+jobs:
+  build-android-debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Verify unit tests pass before mobile build
+        run: npm test
+
+      - name: Check Android project presence
+        run: |
+          if [ ! -d "android" ]; then
+            echo "Android platform folder not initialized yet. Run Capacitor add android before triggering APK build."
+            exit 0
+          fi
+          cd android && ./gradlew assembleDebug
